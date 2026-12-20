@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON MAN | JARVIS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid #ff2525;
+}
+
+.logo {
+    color: #ff2525;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+}
+
+nav a:hover {
+    color: #ff2525;
+}
+
+.hero {
+    padding: 75px 20px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    color: #ff3030;
+    text-shadow: 0 0 25px red;
+}
+
+.subtitle {
+    color: #00eaff;
+    margin-top: 15px;
+    letter-spacing: 3px;
+}
+
+.reactor {
+    width: 200px;
+    height: 200px;
+    border: 12px solid #00eaff;
+    border-radius: 50%;
+    margin: 50px auto;
+    box-shadow:
+        0 0 20px cyan,
+        0 0 60px #00eaff,
+        inset 0 0 40px cyan;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: glow 2s infinite alternate;
+}
+
+.core {
+    width: 95px;
+    height: 95px;
+    background: #abfaff;
+    border-radius: 50%;
+    box-shadow: 0 0 45px cyan;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 15px cyan;
+    }
+    to {
+        box-shadow: 0 0 80px cyan;
+    }
+}
+
+button {
+    padding: 15px 35px;
+    background: #d71920;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff4545;
+    box-shadow: 0 0 25px red;
+}
+
+.status {
+    margin: 35px auto;
+    color: #00eaff;
+    font-size: 20px;
+    min-height: 25px;
+}
+
+footer {
+    padding: 25px;
+    color: #888;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">STARK INDUSTRIES</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#jarvis">JARVIS</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+
+    <h1>IRON MAN</h1>
+
+    <p class="subtitle">
+        ADVANCED ARMOR SYSTEM
+    </p>
+
+    <div class="reactor" id="jarvis">
+        <div class="core"></div>
+    </div>
+
+    <button id="activateBtn">
+        ACTIVATE JARVIS
+    </button>
+
+    <div class="status" id="status">
+        SYSTEM STANDBY
+    </div>
+
+</section>
+
+<footer>
+    STARK INDUSTRIES | ARMOR INTERFACE
+</footer>
+
+<script>
+const button = document.getElementById("activateBtn");
+const status = document.getElementById("status");
+
+let active = false;
+
+button.addEventListener("click", () => {
+    active = !active;
+
+    if (active) {
+        status.textContent = "JARVIS ONLINE ✓";
+        button.textContent = "DEACTIVATE JARVIS";
+
+        const message = new SpeechSynthesisUtterance(
+            "Welcome back, sir. Jarvis is now online."
+        );
+
+        if ("speechSynthesis" in window) {
+            window.speechSynthesis.speak(message);
+        }
+    } else {
+        status.textContent = "SYSTEM STANDBY";
+        button.textContent = "ACTIVATE JARVIS";
+    }
+});
+</script>
+
+</body>
+</html>
